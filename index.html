@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2025 교육정책 네트워크 워크숍</title>
+    <!-- 최종 목적: 핵심 정보만 깔끔하게 전달하는 전문적인 웹페이지 -->
+    <style>
+        :root {
+            --primary-color: #1a4f8d; /* 진한 네이비/블루 계열 - 신뢰, 전문성 상징 */
+            --secondary-color: #d8e5f8; /* 밝은 블루 */
+            --text-color: #333333;
+            --background-color: #f7f9fc;
+        }
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 0 1.5rem; /* 아래쪽 여백 줄임 */
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            gap: 1.5rem;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: white;
+            padding: 5px 15px 5px 5px;
+            border-radius: 50px; /* 라운드 처리 */
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: white; /* 파란색 대신 흰색으로 변경 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 로고 이미지 크기 조정 */
+        .logo-circle img {
+            height: 35px;
+            width: 35px;
+        }
+        .logo-text {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 800;
+        }
+        header p {
+            font-size: 1.1rem;
+            margin: 0.5rem 0 0;
+            font-weight: 400;
+        }
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        nav a {
+            color: var(--primary-color);
+            margin: 0 1.2rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #ff9800;
+        }
+        main {
+            padding-top: 2rem;
+        }
+        section {
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+        }
+        section h2 {
+            color: var(--primary-color);
+            border-left: 5px solid #ff9800;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .card {
+            background-color: var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+             transform: translateY(-5px);
+        }
+        .card h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        /* Schedule Table Style - 가독성 조정 */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-weight: normal; 
+        }
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid #e0e0e0;
+            padding: 1rem 0.8rem;
+            text-align: left;
+            font-size: 0.95rem;
+            vertical-align: top;
+            font-weight: normal; 
+        }
+        .schedule-table th {
+            background-color: #eef3f9;
+            color: var(--primary-color);
+            text-align: center;
+            font-weight: 600;
+        }
+        .day-header {
+            background-color: #ffe0b2 !important; 
+            color: #4a1e00 !important;
+            font-weight: bold !important;
+            text-align: center !important;
+            font-size: 1.1rem !important;
+        }
+        .meal-time {
+            background-color: #fcfcfc;
+            font-style: italic;
+            font-weight: 600; 
+        }
+        /* Photo Grid Style */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .photo-item {
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .photo-item img {
+            width: 100%;
+            height: 220px; 
+            object-fit: cover; 
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+        .photo-item p {
+            font-size: 0.95rem;
+            color: #555;
+            font-weight: 500;
+            margin: 0.2rem 0;
+        }
+        
+        /* Contact Card Style */
+        .contact-card {
+            background-color: #f0f7f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .contact-card p {
+            font-size: 1.05rem;
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem; 
+            background-color: #e5e7eb;
+            color: #4b5563;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        .footer-logo-box {
+            margin-bottom: 0.5rem;
+        }
+        /* 푸터 로고 크기 조정 */
+        .footer-logo-box img {
+            height: 20px; 
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .header-top {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .logo-box {
+                padding: 5px 10px;
+            }
+            nav a {
+                margin: 0 0.5rem;
+                font-size: 0.85rem;
+            }
+            section {
+                padding: 1rem;
+            }
+            .photo-item img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="header-top">
+                <div class="logo-box">
+                    <div class="logo-circle">
+                        <!-- 투어메이커 라운드 로고 -->
+                        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjQBGmbRZSfcU7AIPmisVYlCR24VG7y7xMaAub4ATS3EdWCAEprPNdpTkv8usHeEVcMBA5bl4-AxojVghOr2wZzg5n0L4CPvyRGMRD8HrTotyeBsRbMWO8VpUGGLOW15QWiaAWyWcPax6W9VzrjVBQ5Dd6dyZCzkpDUGm4vsx5ayk9cIAs3xLFRNUpYHuw=s16000" alt="투어메이커 원형 로고" />
+                    </div>
+                    <span class="logo-text">투어메이커</span>
+                </div>
+            </div>
+            <h1>2025 교육정책 네트워크 워크숍</h1>
+            <p>울산 선진지 견학 | 일정: 2025년 11월 19일~20일 (1박 2일) | 참가자: 24명</p>
+        </div>
+    </header>
+    <nav>
+        <div class="container">
+            <a href="#summary">행사 개요 및 목표</a>
+            <a href="#schedule">세부 일정</a>
+            <a href="#locations">주요 방문지</a>
+            <a href="#contact">문의</a>
+        </div>
+    </nav>
+    <main class="container">
+        <section id="summary">
+            <h2>행사 개요 및 목표</h2>
+            <p>
+                본 워크숍은 **정선교육발전특구**의 성공적인 추진을 위한 핵심 전략을 모색하기 위해, 울산 지역의 우수 교육 시스템 및 정책 동향을 직접 탐색하는 선진지 견학 프로그램입니다.
+            </p>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>핵심 목표 1: 마을교육공동체 벤치마킹</h3>
+                    <p>울산 마을교육 프로그램 운영 사례를 심층 공유하고, 농어촌 유학 및 IB 교육과정의 정선 특구 연계 방안을 협의합니다.</p>
+                </div>
+                <div class="card">
+                    <h3>핵심 목표 2: 지방시대 정책 동향 파악</h3>
+                    <p>2025 지방시대 엑스포 관람을 통해 지역 균형 발전 및 교육 정책의 거시적 흐름을 파악하고 정선 교육의 발전 방향을 정립합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule">
+            <h2>세부 일정 (1박 2일)</h2>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <!-- [수정됨] 가독성 향상을 위해 너비 조정 -->
+                        <th style="width: 10%;">일자</th>
+                        <th style="width: 12%;">시간</th>
+                        <th style="width: 30%;">견학/주요 일정</th>
+                        <th style="width: 25%;">식사 및 장소</th>
+                        <th style="width: 23%;">비고</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="day-header">
+                        <td colspan="5">1일차 (11/19/수): 정책 연계 방안 모색</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="7" style="text-align: center;">**1일차** (정선 → 울산)</td>
+                        <td>09:00</td>
+                        <td>등록 및 정선 출발 (전용 차량)</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr class="meal-time">
+                        <td>12:00 ~ 12:30</td>
+                        <td>중식 이동 (의성)</td>
+                        <td>고추장 돼지불고기 (서울깍두기)</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>15:00 ~ 17:00</td>
+                        <td>**울산 마을교육공동체 센터 방문**</td>
+                        <td></td>
+                        <td>농어촌 유학, IB 교육과정 연계 협의 </td>
+                    </tr>
+                    <tr>
+                        <td>17:40 ~ 18:00</td>
+                        <td>숙소 체크인 및 개인 정비</td>
+                        <td>더반 호텔</td>
+                        <td></td>
+                    </tr>
+                    <tr class="meal-time">
+                        <td>18:00 ~ 20:00</td>
+                        <td>석식 및 간담회</td>
+                        <td>회정식 (바다바라기)</td>
+                        <td>정책 토론 및 교류</td>
+                    </tr>
+                    <tr>
+                        <td>20:00 ~</td>
+                        <td>정리 및 휴식</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr class="day-header">
+                        <td colspan="5">2일차 (11/20/목): 지방시대 정책 흐름 분석 및 해산</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="6" style="text-align: center;">**2일차** (울산 → 정선)</td>
+                        <td>07:00 ~ 09:20</td>
+                        <td>조식 (호텔식) 및 체크아웃</td>
+                        <td>호텔식</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>10:00 ~ 12:00</td>
+                        <td>**2025 지방시대 엑스포 관람** (UECO)</td>
+                        <td></td>
+                        <td>정선 교육발전특구 발전방향 협의 </td>
+                    </tr>
+                    <tr class="meal-time">
+                        <td>12:40 ~ 13:30</td>
+                        <td>중식 이동 (경주)</td>
+                        <td>아구아구찜 & 아구 수육 (수향생 아구아구찜)</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>13:30 ~ 17:00</td>
+                        <td>경주/영천 경유하여 정선으로 이동</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr class="meal-time">
+                        <td>17:00 ~ 20:00</td>
+                        <td>석식 (정선)</td>
+                        <td>어탕 국수 (광장식당)</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>20:00</td>
+                        <td>정선 도착 및 해산</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="locations">
+            <h2>주요 방문지 상세 정보</h2>
+            <div class="photo-grid">
+                <!-- [수정됨] 공유해주신 실제 이미지 URL 및 특징 설명 적용 -->
+                <div class="photo-item">
+                    <p>울산 마을교육공동체 센터</p>
+                    <img src="https://mblogthumb-phinf.pstatic.net/MjAyMzExMTZfMTk3/MDAxNzAwMTE0NTYyMjk4.qAUuM0xwa4TyEJcdMq8-flxCpseEYrT4ngnL8ZLdSSwg.MxQz2B21xZ1aEoXXdyZMMubSUZVtvN5fvzB4Zg3sDTog.JPEG.ulju_love/SE-59561227-7aa8-4ea1-9890-005b46b87eea.jpg?type=w800" alt="울산 마을교육공동체 센터 외관" />
+                    <p style="font-size: 0.9rem;">(특징: 폐교 건물을 활용한 거점 센터)</p>
+                </div>
+                <div class="photo-item">
+                    <p>마을교육공동체 활동</p>
+                    <img src="https://cdn.welfarehello.com/naver-blog/production/ulju_love/2023-03/223014970825/ulju_love_223014970825_22.jpg?f=webp&q=80&w=800" alt="마을살이 프로그램 활동" />
+                    <p style="font-size: 0.9rem;">(특징: 문화·예술체험 및 마을살이 프로그램)</p>
+                </div>
+                <div class="photo-item">
+                    <p>대한민국 지방시대 엑스포 (포스터)</p>
+                    <img src="https://img.hankyung.com/photo/202412/AM.38850169.1.jpg" alt="지방시대 엑스포 포스터 이미지 1" />
+                    <p style="font-size: 0.9rem;">(주소: 울산광역시 울주군 삼남읍 울산역로 255)</p>
+                </div>
+                <div class="photo-item">
+                    <p>울산 전시컨벤션센터 (UECO)</p>
+                    <img src="https://ktxmagazine.kr/wp-content/uploads/2025/11/DJI_0050-%EB%B3%B5%EC%82%AC.png" alt="울산 전시컨벤션센터 외관 이미지 2" />
+                    <p style="font-size: 0.9rem;">(특징: 대형 전시장 및 유연한 회의시설)</p>
+                </div>
+                <div class="photo-item">
+                    <p>더반 호텔 외관 (숙소)</p>
+                    <img src="https://ak-d.tripcdn.com/images/1mc3v12000aqrrbayCB65_R_960_660_R5_D.jpg" alt="더반 호텔 외관 이미지 1" />
+                    <p style="font-size: 0.9rem;">(특징: 모든 객실 바다 전망)</p>
+                </div>
+                <div class="photo-item">
+                    <p>더반 호텔 객실 (히노끼탕)</p>
+                    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/613360959.jpg?k=fedb0f9c6754f971d63675dd7f4200cf59cc3e914f6bbd6bc00674e6c0567138&o=" alt="더반 호텔 객실 내부 이미지 2" />
+                    <p style="font-size: 0.9rem;">(특징: 바다 전망 + 힐링 시설 완비)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>문의 및 담당자</h2>
+            <div class="contact-card">
+                <p><strong>담당자:</strong> 배부근 010-9362-8265</p>
+                <p><strong>주소:</strong> 강원특별자치도 정선군 정선읍 봉양 3길 22-10, 3층</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-logo-box">
+            <!-- 투어메이커 로고 세로형 (작은 크기) -->
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s16000/logo.png" alt="투어메이커 로고" style="height: 20px;" />
+        </div>
+        <p>정선교육지원청 · 주식회사 투어메이커</p>
+    </footer>
+</body>
+</html>
